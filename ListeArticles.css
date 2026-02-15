@@ -1,0 +1,345 @@
+/* Styles pour ListeArticles - أضف هذا إلى ملف App.css */
+
+/* ===== تحسين مظهر قائمة المقالات مع الحفاظ على هيكل الجدول ===== */
+
+/* عنوان الصفحة */
+h2 {
+  text-align: center;
+  margin: 30px 0 25px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 4px;
+  background: linear-gradient(90deg, #4361ee, #f72585, #4361ee);
+  border-radius: 2px;
+  animation: slideWidth 2s infinite;
+}
+
+@keyframes slideWidth {
+  0%, 100% { width: 100px; opacity: 0.7; }
+  50% { width: 200px; opacity: 1; }
+}
+
+/* حاوية الجدول */
+div:has(table) {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 1100px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  overflow-x: auto;
+}
+
+div:has(table):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* تحسين مظهر الجدول - مع الحفاظ على border="1" */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  border: none !important;
+}
+
+/* إخفاء border الافتراضي وإضافة تصميم أفضل */
+table[border="1"] {
+  border: none !important;
+}
+
+/* رأس الجدول */
+thead tr {
+  background: linear-gradient(135deg, #4361ee, #3a0ca3);
+}
+
+th {
+  padding: 15px 10px;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none !important;
+  position: relative;
+}
+
+th:first-child {
+  border-radius: 15px 0 0 15px;
+}
+
+th:last-child {
+  border-radius: 0 15px 15px 0;
+}
+
+/* صفوف الجدول */
+tbody tr {
+  background: white;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+tbody tr:hover {
+  background: linear-gradient(145deg, #f8f9fa, #ffffff);
+  transform: scale(1.01);
+  box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+}
+
+/* خلايا الجدول */
+td {
+  padding: 15px 10px;
+  text-align: center;
+  border: none !important;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+/* تنسيق عمود ID */
+td:first-child {
+  font-weight: 700;
+  color: #4361ee;
+  font-size: 1.1rem;
+}
+
+/* تنسيق عمود السعر */
+td:nth-child(3) {
+  color: #f72585;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+/* تنسيق عمود الكمية */
+td:nth-child(4) {
+  font-weight: 700;
+  position: relative;
+}
+
+/* إضافة رمز العملة */
+td:nth-child(3)::after {
+  content: ' DH';
+  font-size: 0.9rem;
+  color: #adb5bd;
+  font-weight: normal;
+  margin-left: 2px;
+}
+
+/* تلوين الكمية حسب القيمة */
+td:nth-child(4) {
+  color: #2b9348;
+}
+
+
+/* الأزرار */
+button {
+  padding: 10px 20px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* زر التعديل */
+button:first-of-type {
+  background: linear-gradient(135deg, #4361ee, #3a0ca3);
+  color: white;
+}
+
+/* زر الحذف */
+button:last-of-type {
+  background: linear-gradient(135deg, #f72585, #b5179e);
+  color: white;
+}
+
+/* تأثير hover للأزرار */
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:first-of-type:hover {
+  background: linear-gradient(135deg, #3a0ca3, #4361ee);
+}
+
+button:last-of-type:hover {
+  background: linear-gradient(135deg, #b5179e, #f72585);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* رسالة عدم وجود مقالات */
+td[colspan="5"] {
+  padding: 50px !important;
+  text-align: center;
+  color: #6c757d;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+/* إضافة أيقونات قبل النصوص */
+th:first-child::before {
+  content: '🔢 ';
+  font-size: 1rem;
+}
+
+th:nth-child(2)::before {
+  content: '📦 ';
+}
+
+th:nth-child(3)::before {
+  content: '💰 ';
+}
+
+th:nth-child(4)::before {
+  content: '📊 ';
+}
+
+th:nth-child(5)::before {
+  content: '⚡ ';
+}
+
+/* تحسين مظهر الجدول على الشاشات الصغيرة */
+@media (max-width: 768px) {
+  div:has(table) {
+    padding: 10px;
+    margin: 10px;
+  }
+  
+  th {
+    font-size: 0.9rem;
+    padding: 10px 5px;
+  }
+  
+  td {
+    padding: 10px 5px;
+    font-size: 0.9rem;
+  }
+  
+  button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    margin: 2px;
+  }
+  
+  /* عرض الأزرار بشكل عمودي على الشاشات الصغيرة */
+  td:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  button {
+    width: 100%;
+  }
+}
+
+/* إضافة تأثير shimmer للصفوف */
+tbody tr {
+  position: relative;
+  overflow: hidden;
+}
+
+tbody tr::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+tbody tr:hover::after {
+  left: 100%;
+}
+
+/* تنسيق خاص للصف الأخير */
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* إضافة تأثير حركي عند تحميل الصفحة */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+div:has(table) {
+  animation: slideIn 0.6s ease-out;
+}
+
+/* تنسيق القيم الرقمية */
+td:nth-child(3), td:nth-child(4) {
+  font-family: 'Courier New', monospace;
+}
+
+/* إضافة أيقونات للأزرار */
+button:first-of-type::before {
+  content: '✏️ ';
+  font-size: 1rem;
+}
+
+button:last-of-type::before {
+  content: '🗑️ ';
+  font-size: 1rem;
+}
+
+/* تحسين ظهور border المزدوج */
+table, th, td {
+  border-color: transparent !important;
+}
+
+/* إضافة تأثير sparkle عند hover */
+tbody tr:hover td {
+  color: #1e1e2f;
+}
+
+tbody tr:hover td:first-child {
+  color: #4361ee;
+  font-weight: 800;
+}
+
+/* تحسين مظهر النص في حالة عدم وجود بيانات */
+td[colspan="5"] {
+  background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+  border-radius: 10px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+/* إضافة إطار متوهج عند hover */
+tbody tr:hover {
+  box-shadow: 0 0 20px rgba(67, 97, 238, 0.3);
+  border-radius: 10px;
+}
